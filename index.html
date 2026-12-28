@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>RESTORER BY A TECHNOLOGIES</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5fa;color:#17233a;font-family:Arial,sans-serif}
+header{background:#101b35;color:white;padding:22px;text-align:center}
+header h1{margin:0;letter-spacing:2px}
+header p{color:#55d5e8;font-size:12px}
+main{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:15px;margin-bottom:20px;box-shadow:0 4px 15px #0001}
+h2{color:#101b35}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccc;border-radius:8px}
+button{padding:12px 17px;border:0;border-radius:8px;background:#2563eb;color:white;font-weight:bold;margin:5px;cursor:pointer}
+button:disabled{opacity:.5}
+.secondary{background:#e8edf5;color:#17233a}
+.danger{background:#b42318}
+.hidden{display:none}
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1}
+.file{padding:12px;border:1px solid #ddd;border-radius:9px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.message{font-size:13px;margin-top:12px;white-space:pre-wrap}
+footer{text-align:center;color:#777;padding:25px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>RESTORER</h1>
+<p>BY A TECHNOLOGIES</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Your digital life. Never lost.</h2>
+<p>Back up the files you choose and restore them when you change phones.</p>
+<p><b>RESTORER BY A TECHNOLOGIES</b></p>
+</div>
+
+<section class="card" id="authCard">
+<h2>Your RESTORER account</h2>
+
+<div class="tabs">
+<button id="loginTab">Log in</button>
+<button id="signupTab">Create account</button>
+</div>
+
+<form id="authForm">
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" minlength="8"
+placeholder="Password (at least 8 characters)" required>
+<button id="authSubmit" type="submit">Log in</button>
+</form>
+
+<div id="authMessage" class="message"></div>
+</section>
+
+<section class="card hidden" id="backupCard">
+
+<h2>My private backups</h2>
+<p id="accountLine"></p>
+
+<button id="logoutBtn" class="danger">Log out</button>
+
+<hr>
+
+<h3>Add files to your backup</h3>
+<p>Select photos, videos or documents from your phone.</p>
+
+<input type="file" id="filePicker" multiple>
+
+<button id="uploadBtn">Upload selected files</button>
+
+<div id="appMessage" class="message"></div>
+
+<hr>
+
+<h3>My saved files</h3>
+<button id="refreshBtn" class="secondary">Refresh</button>
+
+<div id="fileList">No backups yet.</div>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 RESTORER BY A TECHNOLOGIES
+</footer>
+
+<script type="module">
+
+import {createClient} from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+/* =================================
+   SUPABASE CONNECTION
+   ================================= */
+
+// Replace these two values with YOUR details.
+
+const SUPABASE_URL = 'PASTE_YOUR_PROJECT_URL_HERE';
+
+const SUPABASE_PUBLISHABLE_KEY = 'PASTE_YOUR_PUBLISHABLE_KEY_HERE';
+
+const BUCKET = 'restorer-backups';
+
+/* ================================= */
+
+const authCard = document.getElementById('authCard');
+const backupCard = document.getElementById('backupCard');
+
+const authForm = document.getElementById('authForm');
+const authMessage = document.getElementById('authMessage');
+const appMessage = document.getElementById('appMessage');
+
+const filePicker = document.getElementById('filePicker');
+const fileList = document.getElementById('fileList');
+
+const authSubmit = document.getElementById('authSubmit');
+const loginTab = document.getElementById('loginTab');
+const signupTab = document.getElementById('signupTab');
+
+let mode = 'login';
+let supabase = null;
+
+function message(element,text,color='') {
+ element.textContent = text;
+ element.style.color = color === 'error' ? 'red' :
+ color === 'success' ? 'green' : '#333';
+}
+
+function configured() {
+ return SUPABASE_URL.startsWith('https://') &&
+ !SUPABASE_URL.includes('PASTE_') &&
+ SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+}
+
+if(configured()) {
+ supabase = createClient(
+ SUPABASE_URL,
+ SUPABASE_PUBLISHABLE_KEY
+ );
+} else {
+ message(authMessage,
+ 'Please add your Supabase Project URL and Publishable Key.');
+}
+
+/* ACCOUNT MODE */
+
+function setMode(next) {
+ mode = next;
+ authSubmit.textContent =
+ mode === 'login' ? 'Log in' : 'Create account';
+ message(authMessage,'');
+}
+
+loginTab.onclick = () => setMode('login');
+signupTab.onclick = () => setMode('signup');
+
+/* CREATE ACCOUNT AND LOGIN */
+
+authForm.addEventListener('submit',async event => {
+
+ event.preventDefault();
+
+ if(!supabase) return;
+
+ authSubmit.disabled = true;
+
+ const email = document.getElementById('email').value.trim();
+ const password = document.getElementById('password').value;
+
+ try {
+
+  let result;
+
+  if(mode === 'signup') {
+
+   result = await supabase.auth.signUp({
+    email,
+    password
+   });
+
+  } else {
+
+   result = await supabase.auth.signInWithPassword({
+    email,
+    password
+   });
+
+  }
+
+  if(result.error) throw result.error;
+
+  if(mode === 'signup' && !result.data.session) {
+
+   message(authMessage,
+   'Account created! Check your email to confirm your account.',
+   'success');
+
+  } else {
+
+   message(authMessage,'Login successful!','success');
+
+   await showSession(result.data.session);
+
+  }
+
+ } catch(error) {
+
+  message(authMessage,error.message,'error');
+
+ } finally {
+
+  authSubmit.disabled = false;
+
+ }
+
+});
+
+/* SHOW ACCOUNT */
+
+async function showSession(session) {
+
+ if(!session) {
+
+  authCard.classList.remove('hidden');
+  backupCard.classList.add('hidden');
+  return;
+
+ }
+
+ authCard.classList.add('hidden');
+ backupCard.classList.remove('hidden');
+
+ document.getElementById('accountLine').textContent =
+ 'Logged in as: ' + session.user.email;
+
+ await loadFiles();
+
+}
+
+/* CHECK LOGIN */
+
+async function currentSession() {
+
+ if(!supabase) return;
+
+ const {data,error} = await supabase.auth.getSession();
+
+ if(error) {
+  message(authMessage,error.message,'error');
+  return;
+ }
+
+ await showSession(data.session);
+
+}
+
+/* LOGOUT */
+
+document.getElementById('logoutBtn').onclick =
+async () => {
+
+ const {error} = await supabase.auth.signOut();
+
+ if(error) {
+  message(appMessage,error.message,'error');
+ } else {
+  await showSession(null);
+ }
+
+};
+
+/* FILE NAME */
+
+function safeName(name) {
+
+ return name.normalize('NFKC')
+ .replace(/[^\w.\-() ]/g,'_')
+ .slice(0,150) || 'backup-file';
+
+}
+
+/* FILE SIZE */
+
+function formatBytes(bytes) {
+
+ if(bytes < 1024) return bytes + ' B';
+
+ if(bytes < 1024*1024)
+ return (bytes/1024).toFixed(1) + ' KB';
+
+ return (bytes/(1024*1024)).toFixed(1) + ' MB';
+
+}
+
+/* LOAD BACKUPS */
+
+async function loadFiles() {
+
+ if(!supabase) return;
+
+ fileList.textContent = 'Loading your backups...';
+
+ try {
+
+  const {data:{user},error:userError} =
+  await supabase.auth.getUser();
+
+  if(userError) throw userError;
+
+  if(!user) {
+   await showSession(null);
+   return;
+  }
+
+  const {data,error} =
+  await supabase.storage
+  .from(BUCKET)
+  .list(user.id,{
+   limit:100,
+   sortBy:{column:'created_at',order:'desc'}
+  });
+
+  if(error) throw error;
+
+  const files = (data || [])
+  .filter(item => item.name);
+
+  if(files.length === 0) {
+   fileList.textContent = 'No backups yet. Upload your first file.';
+   return;
+  }
+
+  fileList.innerHTML = '';
+
+  for(const item of files) {
+
+   const path = user.id + '/' + item.name;
+
+   const div = document.createElement('div');
+   div.className = 'file';
+
+   const info = document.createElement('span');
+
+   info.textContent = item.name + ' (' +
+   (item.metadata?.size ?
+   formatBytes(item.metadata.size) : 'File') + ')';
+
+   const restore = document.createElement('button');
+
+   restore.textContent = 'Restore';
+
+   restore.onclick = () => downloadFile(path,item.name);
+
+   div.append(info,restore);
+
+   fileList.appendChild(div);
+
+  }
+
+ } catch(error) {
+
+  fileList.textContent = 'Could not load backups.';
+
+  message(appMessage,error.message,'error');
+
+ }
+
+}
+
+/* UPLOAD FILES */
+
+document.getElementById('uploadBtn').onclick =
+async () => {
+
+ if(!supabase) return;
+
+ const files = [...filePicker.files];
+
+ if(!files.length) {
+  message(appMessage,'Please select files first.','error');
+  return;
+ }
+
+ const button = document.getElementById('uploadBtn');
+
+ button.disabled = true;
+
+ try {
+
+  const {data:{user},error:userError} =
+  await supabase.auth.getUser();
+
+  if(userError) throw userError;
+
+  if(!user) throw new Error('Please log in again.');
+
+  for(const file of files) {
+
+   const maxSize = 25 * 1024 * 1024;
+
+   if(file.size > maxSize) {
+    throw new Error(file.name + ' is larger than 25 MB.');
+   }
+
+   const uniqueName =
+   Date.now() + '-' + crypto.randomUUID() + '-' +
+   safeName(file.name);
+
+   const path = user.id + '/' + uniqueName;
+
+   const {error} = await supabase.storage
+   .from(BUCKET)
+   .upload(path,file,{
+    upsert:false,
+    contentType:file.type || 'application/octet-stream'
+   });
+
+   if(error) throw error;
+
+  }
+
+  message(appMessage,'Backup completed successfully!','success');
+
+  filePicker.value = '';
+
+  await loadFiles();
+
+ } catch(error) {
+
+  message(appMessage,error.message,'error');
+
+ } finally {
+
+  button.disabled = false;
+
+ }
+
+};
+
+/* RESTORE FILES */
+
+async function downloadFile(path,filename) {
+
+ message(appMessage,'Preparing your file...');
+
+ try {
+
+  const {data,error} = await supabase.storage
+  .from(BUCKET)
+  .download(path);
+
+  if(error) throw error;
+
+  const url = URL.createObjectURL(data);
+
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = filename;
+
+  document.body.appendChild(link);
+
+  link.click();
+
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+
+  message(appMessage,
+  'Restore started! Check your Downloads folder.',
+  'success');
+
+ } catch(error) {
+
+  message(appMessage,error.message,'error');
+
+ }
+
+}
+
+/* REFRESH */
+
+document.getElementById('refreshBtn').onclick =
+loadFiles;
+
+/* START */
+
+if(supabase) {
+
+ supabase.auth.onAuthStateChange((_event,session) => {
+  showSession(session);
+ });
+
+ currentSession();
+
+}
+
+</script>
+
+</body>
+</html>

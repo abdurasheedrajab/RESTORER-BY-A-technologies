@@ -3,1738 +3,432 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b35">
-
-<title>RESTORER | BY A TECHNOLOGIES</title>
+<title>RESTORER | A TECHNOLOGIES</title>
 
 <style>
-:root {
-  --navy:#101b35;
-  --navy2:#172746;
-  --gold:#eab52f;
-  --gold2:#ffc943;
-  --white:#ffffff;
-  --bg:#f4f6fa;
-  --text:#18243b;
-  --muted:#8791a3;
-  --border:#e6eaf0;
-  --green:#15966b;
-  --red:#d64545;
+:root{
+--navy:#101b35;
+--gold:#e9b832;
+--bg:#f3f5f9;
+--white:#fff;
+--muted:#8490a3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial;color:var(--navy)}
+button,input{font:inherit}
+button{border:0;border-radius:8px;padding:11px 14px;cursor:pointer;font-weight:bold}
+.primary{background:var(--gold);color:var(--navy)}
+.secondary{background:#edf0f5;color:var(--navy)}
+.danger{background:#ffe9e7;color:#c03932}
+.hidden{display:none!important}
+header{height:65px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.brand{font-size:19px;font-weight:bold;letter-spacing:2px}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:3px}
+.logo{border:2px solid var(--gold);color:var(--gold);padding:7px 11px;border-radius:10px}
+main{max-width:850px;margin:auto;padding:18px 14px 90px}
+.card{background:white;padding:17px;border-radius:13px;margin-bottom:14px;box-shadow:0 3px 12px #00000008}
+h2{font-size:18px;margin:0 0 8px}
+p{font-size:13px;color:var(--muted);line-height:1.5}
+input{width:100%;padding:12px;border:1px solid #dfe4ec;border-radius:8px;margin:7px 0;outline:none}
+input:focus{border-color:var(--gold)}
+.full{width:100%;margin-top:10px}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button{flex:1;background:#edf0f5}
+.tabs button.active{background:var(--gold)}
+.auth{max-width:410px;margin:35px auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:white;border-radius:12px;padding:13px}
+.stat strong{display:block;font-size:19px;margin-top:10px}
+.stat small{color:var(--muted);font-size:11px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.nav button{flex:1;background:#e8edf5;color:var(--navy);font-size:12px}
+.nav button.active{background:var(--navy);color:var(--gold)}
+.upload{border:2px dashed #cbd3df;border-radius:11px;padding:17px;text-align:center}
+.upload input{background:white}
+.message{font-size:12px;margin-top:10px;white-space:pre-wrap}
+.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f4}
+.file:last-child{border:0}
+.file-name{font-size:12px;font-weight:bold;overflow-wrap:anywhere}
+.file-meta{font-size:10px;color:var(--muted);margin-top:5px}
+.file button{font-size:11px;padding:9px}
+.progress{height:6px;background:#e8edf5;border-radius:10px;margin-top:12px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--gold)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;justify-content:space-around;padding:9px 3px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+.bottom button{background:none;color:#c6cede;font-size:10px;padding:5px;flex:1}
+.bottom button span{display:block;font-size:19px;margin-bottom:4px}
+.bottom button.active{color:var(--gold)}
+.bottom .logout{color:#ff9c94}
+footer{text-align:center;padding:15px;color:var(--muted);font-size:11px}
+@media(min-width:700px){
+main{padding-top:25px}
+.bottom{max-width:850px;margin:auto;border-radius:12px 12px 0 0}
 }
-
-* {
-  box-sizing:border-box;
-}
-
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
-
-button,input {
-  font:inherit;
-}
-
-button {
-  cursor:pointer;
-}
-
-.hidden {
-  display:none!important;
-}
-
-/* HEADER */
-
-header {
-  background:var(--navy);
-  color:white;
-  height:76px;
-  padding:0 25px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.logo {
-  width:44px;
-  height:44px;
-  border:2px solid var(--gold);
-  border-radius:13px;
-  display:grid;
-  place-items:center;
-  color:var(--gold);
-  font-size:25px;
-  font-weight:bold;
-}
-
-.brand h1 {
-  font-size:20px;
-  letter-spacing:2px;
-  margin:0;
-}
-
-.brand small {
-  display:block;
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:2px;
-  margin-top:4px;
-}
-
-.header-right {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:#d5dbea;
-  font-size:12px;
-}
-
-/* AUTHENTICATION */
-
-.auth-wrapper {
-  max-width:460px;
-  margin:55px auto;
-  padding:25px;
-}
-
-.auth-logo {
-  text-align:center;
-  font-size:45px;
-  color:var(--gold);
-}
-
-.auth-wrapper h2 {
-  text-align:center;
-  color:var(--navy);
-}
-
-.auth-wrapper > p {
-  text-align:center;
-}
-
-.auth-tabs {
-  display:flex;
-  background:#edf0f5;
-  padding:5px;
-  border-radius:11px;
-  margin:23px 0;
-}
-
-.auth-tabs button {
-  flex:1;
-  border:0;
-  background:transparent;
-  color:var(--text);
-  padding:12px;
-  border-radius:8px;
-}
-
-.auth-tabs button.active {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-label {
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin-top:13px;
-}
-
-input {
-  width:100%;
-  padding:14px;
-  border:1px solid var(--border);
-  border-radius:10px;
-  outline:none;
-  background:#fafbfd;
-  margin-top:8px;
-}
-
-input:focus {
-  border-color:var(--gold);
-}
-
-.password-wrap {
-  position:relative;
-}
-
-.password-wrap input {
-  padding-right:65px;
-}
-
-.show-password {
-  position:absolute;
-  right:5px;
-  top:11px;
-  background:transparent;
-  color:var(--navy);
-  padding:9px;
-  font-size:12px;
-}
-
-.auth-submit {
-  margin-top:22px;
-}
-
-/* BUTTONS */
-
-button {
-  border:0;
-  border-radius:9px;
-  padding:12px 16px;
-  font-weight:bold;
-}
-
-.primary {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-.primary:hover {
-  background:var(--gold2);
-}
-
-.secondary {
-  background:#edf1f7;
-  color:var(--navy);
-}
-
-.danger {
-  background:#fff0ee;
-  color:var(--red);
-}
-
-.full {
-  width:100%;
-}
-
-button:disabled {
-  opacity:.5;
-  cursor:not-allowed;
-}
-
-/* APPLICATION LAYOUT */
-
-.app-layout {
-  display:flex;
-  min-height:calc(100vh - 76px);
-}
-
-.sidebar {
-  width:230px;
-  flex-shrink:0;
-  background:var(--navy);
-  color:white;
-  padding:25px 14px;
-  display:flex;
-  flex-direction:column;
-}
-
-.sidebar-title {
-  color:#aebbd0;
-  font-size:11px;
-  letter-spacing:1.5px;
-  padding:12px;
-}
-
-.nav-button {
-  width:100%;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  background:transparent;
-  color:#d5deed;
-  text-align:left;
-  margin:4px 0;
-  padding:14px;
-}
-
-.nav-button.active {
-  background:var(--gold);
-  color:var(--navy);
-}
-
-.nav-button:hover {
-  background:#243858;
-  color:white;
-}
-
-.nav-button.active:hover {
-  background:var(--gold2);
-  color:var(--navy);
-}
-
-.sidebar-bottom {
-  margin-top:auto;
-  padding-top:20px;
-}
-
-.sidebar-bottom button {
-  width:100%;
-}
-
-.main-content {
-  flex:1;
-  min-width:0;
-  padding:27px;
-  max-width:1200px;
-}
-
-/* WELCOME */
-
-.welcome {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:24px;
-}
-
-.welcome h2 {
-  margin:0 0 7px;
-  font-size:25px;
-  color:var(--navy);
-}
-
-.muted {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-
-/* STATISTICS */
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
-  margin-bottom:22px;
-}
-
-.stat {
-  background:white;
-  padding:21px;
-  border-radius:14px;
-  border:1px solid var(--border);
-}
-
-.stat-icon {
-  font-size:24px;
-}
-
-.stat strong {
-  display:block;
-  font-size:24px;
-  color:var(--navy);
-  margin:13px 0 5px;
-}
-
-.stat small {
-  color:var(--muted);
-}
-
-/* CARDS */
-
-.card {
-  background:white;
-  padding:23px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  margin-bottom:20px;
-  box-shadow:0 4px 15px #101b3508;
-}
-
-.card h2 {
-  color:var(--navy);
-  font-size:19px;
-  margin-top:0;
-}
-
-h3 {
-  color:var(--navy);
-}
-
-/* UPLOAD */
-
-.upload-area {
-  border:2px dashed #c9d3e2;
-  background:#f9fafc;
-  border-radius:13px;
-  padding:28px 18px;
-  text-align:center;
-}
-
-.upload-icon {
-  font-size:42px;
-  color:var(--gold);
-}
-
-.upload-area h3 {
-  margin-bottom:5px;
-}
-
-.upload-area input {
-  background:white;
-  margin:14px 0;
-}
-
-.selected-count {
-  font-size:12px;
-  color:var(--green);
-  margin-bottom:12px;
-}
-
-/* PROGRESS */
-
-.progress-track {
-  height:8px;
-  background:#e8edf5;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
-}
-
-.progress-bar {
-  height:100%;
-  width:0%;
-  background:var(--gold);
-  transition:width .2s;
-}
-
-/* FILES */
-
-.section-heading {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.file {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:15px 0;
-  border-bottom:1px solid var(--border);
-}
-
-.file:last-child {
-  border-bottom:0;
-}
-
-.file-info {
-  flex:1;
-  min-width:0;
-}
-
-.file-name {
-  font-size:13px;
-  font-weight:bold;
-  overflow-wrap:anywhere;
-}
-
-.file-meta {
-  font-size:11px;
-  color:var(--muted);
-  margin-top:6px;
-}
-
-.file-icon {
-  font-size:23px;
-}
-
-.file-actions {
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.file-actions button {
-  padding:9px 12px;
-  font-size:12px;
-}
-
-.search {
-  margin:15px 0;
-}
-
-/* STORAGE */
-
-.storage-track {
-  height:9px;
-  background:#e9edf3;
-  border-radius:20px;
-  overflow:hidden;
-  margin:12px 0;
-}
-
-.storage-fill {
-  height:100%;
-  width:0%;
-  background:var(--gold);
-}
-
-/* MESSAGE */
-
-.message {
-  font-size:13px;
-  margin-top:12px;
-  white-space:pre-wrap;
-}
-
-.error {
-  color:var(--red);
-}
-
-.success {
-  color:var(--green);
-}
-
-/* BOTTOM NAVIGATION */
-
-.bottom-nav {
-  display:none;
-}
-
-/* FOOTER */
-
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-
-/* MOBILE */
-
-@media(max-width:750px) {
-
-  header {
-    height:65px;
-    padding:0 15px;
-  }
-
-  .brand h1 {
-    font-size:17px;
-  }
-
-  .logo {
-    width:38px;
-    height:38px;
-  }
-
-  .app-layout {
-    display:block;
-    min-height:calc(100vh - 65px);
-  }
-
-  .sidebar {
-    display:none;
-  }
-
-  .main-content {
-    padding:17px 13px 100px;
-  }
-
-  .welcome h2 {
-    font-size:21px;
-  }
-
-  .stats {
-    grid-template-columns:repeat(2,1fr);
-    gap:10px;
-  }
-
-  .stat {
-    padding:15px;
-  }
-
-  .stat:last-child {
-    grid-column:span 2;
-  }
-
-  .stat strong {
-    font-size:21px;
-  }
-
-  .card {
-    padding:17px;
-  }
-
-  .upload-area {
-    padding:22px 12px;
-  }
-
-  .file {
-    gap:7px;
-  }
-
-  .file-actions button {
-    padding:9px;
-  }
-
-  .bottom-nav {
-    display:flex;
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    z-index:100;
-    height:70px;
-    background:var(--navy);
-    justify-content:space-around;
-    align-items:center;
-    box-shadow:0 -4px 15px #0002;
-    padding-bottom:env(safe-area-inset-bottom);
-  }
-
-  .bottom-nav button {
-    background:transparent;
-    color:#bdc9dc;
-    padding:8px 5px;
-    flex:1;
-    font-size:10px;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:5px;
-  }
-
-  .bottom-nav button span {
-    font-size:20px;
-  }
-
-  .bottom-nav button.active {
-    color:var(--gold);
-  }
-
-  .bottom-nav .logout-nav {
-    color:#ff9292;
-  }
-
-  .auth-wrapper {
-    margin:25px 12px;
-    padding:22px;
-  }
-
-}
-
 </style>
 </head>
 
 <body>
 
 <header>
-
-  <div class="brand">
-    <div class="logo">R</div>
-    <div>
-      <h1>RESTORER</h1>
-      <small>BY A TECHNOLOGIES</small>
-    </div>
-  </div>
-
-  <div class="header-right">
-    <span>☁️ CLOUD BACKUP</span>
-  </div>
-
+<div class="brand">RESTORER<small>BY A TECHNOLOGIES</small></div>
+<div class="logo">R</div>
 </header>
 
-<!-- LOGIN AND REGISTRATION -->
+<main>
 
-<section id="authCard" class="card auth-wrapper">
+<section id="authCard" class="card auth">
+<h2>Welcome back</h2>
+<p>Your files, safely stored.</p>
 
-  <div class="auth-logo">☁</div>
+<div class="tabs">
+<button id="loginTab" class="active">Log in</button>
+<button id="signupTab">Sign up</button>
+</div>
 
-  <h2>Welcome to RESTORER</h2>
-
-  <p class="muted">
-    Your files. Your storage. Your control.
-  </p>
-
-  <div class="auth-tabs">
-    <button id="loginTab" class="active">
-      Log in
-    </button>
-
-    <button id="signupTab">
-      Create account
-    </button>
-  </div>
-
-  <form id="authForm">
-
-    <label>Email address</label>
-
-    <input
-      id="email"
-      type="email"
-      placeholder="Enter your email address"
-      required
-    >
-
-    <label>Password</label>
-
-    <div class="password-wrap">
-
-      <input
-        id="password"
-        type="password"
-        minlength="8"
-        placeholder="Enter your password"
-        required
-      >
-
-      <button
-        type="button"
-        id="togglePassword"
-        class="show-password"
-      >
-        Show
-      </button>
-
-    </div>
-
-    <button
-      type="submit"
-      id="authSubmit"
-      class="primary full auth-submit"
-    >
-      Log in
-    </button>
-
-  </form>
-
-  <div id="authMessage" class="message"></div>
-
-  <p class="muted">
-    Secure access to your personal cloud backups.
-  </p>
-
+<form id="authForm">
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" minlength="8" placeholder="Password" required>
+<button class="primary full" id="authSubmit">Log in</button>
+</form>
+<div id="authMessage" class="message"></div>
 </section>
 
-<!-- APPLICATION -->
-
-<section id="backupCard" class="hidden">
-
-  <div class="app-layout">
-
-    <!-- DESKTOP SIDEBAR -->
-
-    <aside class="sidebar">
-
-      <div class="sidebar-title">
-        WORKSPACE
-      </div>
-
-      <button class="nav-button active"
-        data-target="dashboardSection">
-        ◫ Dashboard
-      </button>
-
-      <button class="nav-button"
-        data-target="filesSection">
-        ▤ My Files
-      </button>
-
-      <button class="nav-button"
-        data-target="uploadSection">
-        ☁ Upload Files
-      </button>
-
-      <button class="nav-button"
-        data-target="storageSection">
-        ◈ Storage
-      </button>
-
-      <div class="sidebar-bottom">
-
-        <button id="logoutBtn" class="danger">
-          ⇥ Log out
-        </button>
-
-      </div>
-
-    </aside>
-
-    <!-- MAIN AREA -->
-
-    <main class="main-content">
-
-      <!-- DASHBOARD -->
-
-      <section id="dashboardSection">
-
-        <div class="welcome">
-
-          <div>
-            <h2>My Dashboard</h2>
-
-            <p class="muted" id="accountLine">
-              Welcome to RESTORER.
-            </p>
-          </div>
-
-          <button class="primary"
-            id="topUploadBtn">
-            + Upload files
-          </button>
-
-        </div>
-
-        <div class="stats">
-
-          <div class="stat">
-            <div class="stat-icon">📁</div>
-            <strong id="totalFiles">0</strong>
-            <small>Saved files</small>
-          </div>
-
-          <div class="stat">
-            <div class="stat-icon">💾</div>
-            <strong id="totalSize">0 B</strong>
-            <small>Storage used</small>
-          </div>
-
-          <div class="stat">
-            <div class="stat-icon">🔒</div>
-            <strong>Private</strong>
-            <small>Account storage</small>
-          </div>
-
-        </div>
-
-        <section class="card">
-
-          <h2>Welcome to your cloud storage</h2>
-
-          <p class="muted">
-            RESTORER helps you keep your important
-            digital files in one place.
-          </p>
-
-          <button class="primary"
-            id="dashboardUploadBtn">
-            Start uploading
-          </button>
-
-        </section>
-
-      </section>
-
-      <!-- UPLOAD SECTION -->
-
-      <section id="uploadSection" class="card">
-
-        <h2>Upload your files</h2>
-
-        <p class="muted">
-          Select multiple files from your phone
-          or computer in one go.
-        </p>
-
-        <div class="upload-area">
-
-          <div class="upload-icon">☁</div>
-
-          <h3>Select files to upload</h3>
-
-          <p class="muted">
-            Photos, videos and documents are supported.
-          </p>
-
-          <input
-            type="file"
-            id="filePicker"
-            multiple
-          >
-
-          <div id="selectedCount"
-            class="selected-count">
-            No files selected.
-          </div>
-
-          <button
-            id="uploadBtn"
-            class="primary full"
-          >
-            Upload selected files
-          </button>
-
-          <div id="uploadProgress"
-            class="progress-track hidden">
-
-            <div id="progressBar"
-              class="progress-bar">
-            </div>
-
-          </div>
-
-        </div>
-
-        <div id="appMessage" class="message"></div>
-
-      </section>
-
-      <!-- FILES -->
-
-      <section id="filesSection" class="card">
-
-        <div class="section-heading">
-
-          <div>
-            <h2>My Files</h2>
-
-            <p class="muted">
-              Access and restore your saved files.
-            </p>
-          </div>
-
-          <button id="refreshBtn"
-            class="secondary">
-            ↻ Refresh
-          </button>
-
-        </div>
-
-        <input
-          id="searchInput"
-          class="search"
-          type="search"
-          placeholder="Search your files..."
-        >
-
-        <div id="fileList">
-          Your saved files will appear here.
-        </div>
-
-      </section>
-
-      <!-- STORAGE -->
-
-      <section id="storageSection" class="card">
-
-        <h2>Storage information</h2>
-
-        <p class="muted">
-          Overview of your saved files.
-        </p>
-
-        <div class="storage-track">
-          <div id="storageFill"
-            class="storage-fill">
-          </div>
-        </div>
-
-        <p class="muted" id="storageInfo">
-          Storage information will appear here.
-        </p>
-
-      </section>
-
-    </main>
-
-  </div>
-
-  <!-- MOBILE BOTTOM NAVIGATION -->
-
-  <nav class="bottom-nav">
-
-    <button class="active"
-      data-target="dashboardSection">
-      <span>⌂</span>
-      Dashboard
-    </button>
-
-    <button data-target="filesSection">
-      <span>▤</span>
-      My Files
-    </button>
-
-    <button data-target="uploadSection">
-      <span>☁</span>
-      Upload
-    </button>
-
-    <button data-target="storageSection">
-      <span>◈</span>
-      Storage
-    </button>
-
-    <button class="logout-nav" id="mobileLogout">
-      <span>⇥</span>
-      Log out
-    </button>
-
-  </nav>
-
+<section id="app" class="hidden">
+
+<div class="nav">
+<button class="active" data-page="dashboard">Home</button>
+<button data-page="files">My files</button>
+<button data-page="upload">Upload</button>
+<button data-page="storage">Storage</button>
+</div>
+
+<section id="dashboard" class="page">
+<div class="card">
+<h2>My Dashboard</h2>
+<p id="accountLine"></p>
+</div>
+
+<div class="stats">
+<div class="stat">📁<strong id="totalFiles">0</strong><small>Files</small></div>
+<div class="stat">💾<strong id="totalSize">0 B</strong><small>Storage used</small></div>
+<div class="stat">🔒<strong>Private</strong><small>Backups</small></div>
+</div>
+
+<div class="card">
+<h2>Quick backup</h2>
+<p>Keep your important files in one place.</p>
+<button class="primary" onclick="showPage('upload')">+ Upload files</button>
+</div>
 </section>
 
-<footer>
-  <b>RESTORER</b> BY A TECHNOLOGIES
-  <br><br>
-  © 2026 RESTORER. All rights reserved.
-</footer>
+<section id="upload" class="page hidden">
+<div class="card">
+<h2>Upload files</h2>
+<div class="upload">
+<div style="font-size:30px">☁️</div>
+<p>Select multiple files at once.</p>
+<input type="file" id="picker" multiple>
+<div id="selected" class="message">No files selected</div>
+<button id="uploadBtn" class="primary full">Upload files</button>
+<div class="progress hidden" id="progress">
+<div class="bar" id="bar"></div>
+</div>
+</div>
+<div id="appMessage" class="message"></div>
+</div>
+</section>
+
+<section id="files" class="page hidden">
+<div class="card">
+<h2>My files</h2>
+<input id="search" type="search" placeholder="Search files...">
+<div id="fileList">Loading...</div>
+</div>
+</section>
+
+<section id="storage" class="page hidden">
+<div class="card">
+<h2>Storage</h2>
+<strong id="storageInfo">0 B used</strong>
+<div class="progress"><div class="bar" id="storageBar"></div></div>
+<p>Storage overview</p>
+</div>
+</section>
+
+</section>
+</main>
+
+<nav id="bottom" class="bottom hidden">
+<button class="active" data-page="dashboard"><span>⌂</span>Home</button>
+<button data-page="files"><span>▤</span>Files</button>
+<button data-page="upload"><span>☁</span>Upload</button>
+<button data-page="storage"><span>◈</span>Storage</button>
+<button class="logout" id="logout"><span>⇥</span>Logout</button>
+</nav>
+
+<footer>© 2026 RESTORER BY AR TECHNOLOGIES</footer>
 
 <script type="module">
-
 import {createClient} from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 
-/* =================================
-   YOUR ORIGINAL SUPABASE DETAILS
-   DO NOT CHANGE
-   ================================= */
+/* ORIGINAL CONNECTION - UNCHANGED */
 
-const SUPABASE_URL =
-'https://yrqsqtddvbfwhzgbxfsd.supabase.co';
+const SUPABASE_URL='https://yrqsqtddvbfwhzgbxfsd.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IGCKarzyPKEXecbf7lYJ0w_cjUn5mYF';
+const BUCKET='restorer-backups';
 
-const SUPABASE_PUBLISHABLE_KEY =
-'sb_publishable_IGCKarzyPKEXecbf7lYJ0w_cjUn5mYF';
+const db=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
 
-const BUCKET = 'restorer-backups';
+let mode='login',files=[];
 
-/* ================================= */
-
-const supabase = createClient(
-  SUPABASE_URL,
-  SUPABASE_PUBLISHABLE_KEY
-);
-
-const $ = id => document.getElementById(id);
-
-let mode = 'login';
-let currentFiles = [];
-let loadingFiles = false;
-
-/* MESSAGES */
-
-function message(element,text,type='') {
-
-  element.textContent = text;
-
-  element.className =
-    'message ' +
-    (type === 'error' ? 'error' :
-     type === 'success' ? 'success' : '');
-
+function msg(id,text,error=false){
+$(id).textContent=text;
+$(id).style.color=error?'#c03932':'#16845e';
 }
 
-/* AUTHENTICATION TABS */
+/* AUTH */
 
-function setMode(next) {
-
-  mode = next;
-
-  $('loginTab').classList.toggle(
-    'active',mode === 'login'
-  );
-
-  $('signupTab').classList.toggle(
-    'active',mode === 'signup'
-  );
-
-  $('authSubmit').textContent =
-    mode === 'login' ? 'Log in' : 'Create account';
-
-  message($('authMessage'),'');
-
+function setMode(value){
+mode=value;
+$('loginTab').classList.toggle('active',value==='login');
+$('signupTab').classList.toggle('active',value==='signup');
+$('authSubmit').textContent=value==='login'?'Log in':'Create account';
+msg('authMessage','');
 }
 
-$('loginTab').onclick = () => setMode('login');
+$('loginTab').onclick=()=>setMode('login');
+$('signupTab').onclick=()=>setMode('signup');
 
-$('signupTab').onclick = () => setMode('signup');
-
-/* PASSWORD VISIBILITY */
-
-$('togglePassword').onclick = () => {
-
-  const input = $('password');
-
-  input.type =
-    input.type === 'password' ? 'text' : 'password';
-
-  $('togglePassword').textContent =
-    input.type === 'password' ? 'Show' : 'Hide';
-
+$('authForm').onsubmit=async e=>{
+e.preventDefault();
+const btn=$('authSubmit');
+btn.disabled=true;
+try{
+const email=$('email').value.trim();
+const password=$('password').value;
+const result=mode==='login'
+?await db.auth.signInWithPassword({email,password})
+:await db.auth.signUp({email,password});
+if(result.error)throw result.error;
+if(mode==='signup'&&!result.data.session){
+msg('authMessage','Check your email to confirm your account.');
+}else{
+await showSession(result.data.session);
+}
+}catch(e){msg('authMessage',e.message,true);}
+finally{btn.disabled=false;}
 };
 
-/* ACCOUNT CREATION AND LOGIN */
+/* SESSION */
 
-$('authForm').addEventListener(
-  'submit',async event => {
+async function showSession(session){
+const loggedIn=!!session;
+$('authCard').classList.toggle('hidden',loggedIn);
+$('app').classList.toggle('hidden',!loggedIn);
+$('bottom').classList.toggle('hidden',!loggedIn);
+if(loggedIn){
+$('accountLine').textContent=session.user.email;
+await loadFiles();
+}
+}
 
-  event.preventDefault();
-
-  const button = $('authSubmit');
-
-  button.disabled = true;
-
-  message($('authMessage'),'Please wait...');
-
-  const email = $('email').value.trim();
-
-  const password = $('password').value;
-
-  try {
-
-    let result;
-
-    if(mode === 'signup') {
-
-      result = await supabase.auth.signUp({
-        email,
-        password
-      });
-
-    } else {
-
-      result = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    }
-
-    if(result.error) throw result.error;
-
-    if(mode === 'signup' && !result.data.session) {
-
-      message(
-        $('authMessage'),
-        'Account created! Check your email to confirm your account, then log in.',
-        'success'
-      );
-
-    } else {
-
-      await showSession(result.data.session);
-
-    }
-
-  } catch(error) {
-
-    message(
-      $('authMessage'),
-      error.message,
-      'error'
-    );
-
-  } finally {
-
-    button.disabled = false;
-
-  }
-
+db.auth.onAuthStateChange((event,session)=>{
+if(['SIGNED_IN','SIGNED_OUT','INITIAL_SESSION'].includes(event)){
+setTimeout(()=>showSession(session),0);
+}
 });
-
-/* SHOW USER DASHBOARD */
-
-async function showSession(session) {
-
-  if(!session) {
-
-    $('authCard').classList.remove('hidden');
-
-    $('backupCard').classList.add('hidden');
-
-    return;
-
-  }
-
-  $('authCard').classList.add('hidden');
-
-  $('backupCard').classList.remove('hidden');
-
-  $('accountLine').textContent =
-    'Logged in as ' + session.user.email;
-
-  await loadFiles();
-
-}
-
-/* SESSION CHECK */
-
-async function currentSession() {
-
-  const {data,error} =
-    await supabase.auth.getSession();
-
-  if(error) {
-
-    message($('authMessage'),error.message,'error');
-
-    return;
-
-  }
-
-  await showSession(data.session);
-
-}
-
-/* AUTH STATE */
-
-supabase.auth.onAuthStateChange(
-  (event,session) => {
-
-    if(event === 'SIGNED_IN' ||
-       event === 'SIGNED_OUT' ||
-       event === 'INITIAL_SESSION') {
-
-      setTimeout(() => showSession(session),0);
-
-    }
-
-  }
-);
-
-/* LOGOUT */
-
-async function logout() {
-
-  const buttons = [
-    $('logoutBtn'),
-    $('mobileLogout')
-  ];
-
-  buttons.forEach(button => button.disabled = true);
-
-  try {
-
-    const {error} = await supabase.auth.signOut();
-
-    if(error) throw error;
-
-    currentFiles = [];
-
-    await showSession(null);
-
-  } catch(error) {
-
-    message($('appMessage'),error.message,'error');
-
-  } finally {
-
-    buttons.forEach(button => button.disabled = false);
-
-  }
-
-}
-
-$('logoutBtn').onclick = logout;
-
-$('mobileLogout').onclick = logout;
 
 /* NAVIGATION */
 
-function navigate(target) {
-
-  const section = $(target);
-
-  if(!section) return;
-
-  document.querySelectorAll('.nav-button')
-    .forEach(button => {
-
-      button.classList.toggle(
-        'active',
-        button.dataset.target === target
-      );
-
-    });
-
-  document.querySelectorAll('.bottom-nav button[data-target]')
-    .forEach(button => {
-
-      button.classList.toggle(
-        'active',
-        button.dataset.target === target
-      );
-
-    });
-
-  section.scrollIntoView({
-    behavior:'smooth',
-    block:'start'
-  });
-
+function showPage(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+$(page).classList.remove('hidden');
+document.querySelectorAll('[data-page]').forEach(b=>
+b.classList.toggle('active',b.dataset.page===page));
 }
 
-document.querySelectorAll('[data-target]')
-  .forEach(button => {
-
-    button.onclick = () => navigate(
-      button.dataset.target
-    );
-
-  });
-
-$('topUploadBtn').onclick =
-() => navigate('uploadSection');
-
-$('dashboardUploadBtn').onclick =
-() => navigate('uploadSection');
-
-/* FILE SIZE */
-
-function formatBytes(bytes) {
-
-  if(bytes < 1024) return bytes + ' B';
-
-  if(bytes < 1024*1024)
-    return (bytes/1024).toFixed(1) + ' KB';
-
-  if(bytes < 1024*1024*1024)
-    return (bytes/(1024*1024)).toFixed(1) + ' MB';
-
-  return (bytes/(1024*1024*1024)).toFixed(2) + ' GB';
-
-}
-
-/* FILE NAME */
-
-function safeName(name) {
-
-  return name.normalize('NFKC')
-    .replace(/[^\w.\-() ]/g,'_')
-    .slice(0,150) || 'backup-file';
-
-}
-
-
-/* FILE ICON */
-
-function fileIcon(name) {
-
-  const extension =
-    name.split('.').pop().toLowerCase();
-
-  if(['jpg','jpeg','png','gif','webp','heic']
-    .includes(extension)) return '🖼️';
-
-  if(['mp4','mov','avi','mkv','webm']
-    .includes(extension)) return '🎬';
-
-  if(['pdf'].includes(extension)) return '📕';
-
-  if(['doc','docx'].includes(extension)) return '📘';
-
-  if(['xls','xlsx','csv'].includes(extension)) return '📊';
-
-  return '📄';
-}
-
-/* LOAD BACKUPS */
-
-async function loadFiles() {
-
-  if(loadingFiles) return;
-
-  loadingFiles = true;
-
-  $('fileList').textContent =
-    'Loading your files...';
-
-  try {
-
-    const {data:{user},error:userError} =
-      await supabase.auth.getUser();
-
-    if(userError) throw userError;
-
-    if(!user) return;
-
-    const {data,error} = await supabase.storage
-      .from(BUCKET)
-      .list(user.id,{
-        limit:100,
-        sortBy:{
-          column:'created_at',
-          order:'desc'
-        }
-      });
-
-    if(error) throw error;
-
-    currentFiles = (data || [])
-      .filter(item => item.name);
-
-    updateStatistics();
-
-    renderFiles();
-
-  } catch(error) {
-
-    $('fileList').textContent =
-      'Unable to load your files.';
-
-    message($('appMessage'),error.message,'error');
-
-  } finally {
-
-    loadingFiles = false;
-
-  }
-
-}
-
-/* STATISTICS */
-
-function updateStatistics() {
-
-  const total = currentFiles.reduce(
-    (sum,item) =>
-      sum + (Number(item.metadata?.size) || 0),
-    0
-  );
-
-  $('totalFiles').textContent =
-    currentFiles.length;
-
-  $('totalSize').textContent =
-    formatBytes(total);
-
-  $('storageInfo').textContent =
-    currentFiles.length +
-    ' files using ' + formatBytes(total) +
-    ' of recorded storage.';
-
-  const percentage = Math.min(
-    (total / (1024*1024*1024))*100,
-    100
-  );
-
-  $('storageFill').style.width =
-    percentage + '%';
-
-}
-
-/* DISPLAY FILES */
-
-function renderFiles() {
-
-  const search =
-    $('searchInput').value.trim().toLowerCase();
-
-  const files = currentFiles.filter(item =>
-    item.name.toLowerCase().includes(search)
-  );
-
-  const container = $('fileList');
-
-  container.innerHTML = '';
-
-  if(files.length === 0) {
-
-    container.textContent =
-      search ?
-      'No matching files found.' :
-      'No backups yet. Upload your first file.';
-
-    return;
-
-  }
-
-  for(const item of files) {
-
-    const div = document.createElement('div');
-
-    div.className = 'file';
-
-    const info = document.createElement('div');
-
-    info.className = 'file-info';
-
-    const name = document.createElement('div');
-
-    name.className = 'file-name';
-
-    name.textContent =
-      fileIcon(item.name) + ' ' + item.name;
-
-    const meta = document.createElement('div');
-
-    meta.className = 'file-meta';
-
-    const date = item.created_at ?
-      new Date(item.created_at).toLocaleDateString() :
-      '';
-
-    meta.textContent =
-      formatBytes(Number(item.metadata?.size) || 0) +
-      (date ? ' • ' + date : '');
-
-    info.append(name,meta);
-
-    const actions = document.createElement('div');
-
-    actions.className = 'file-actions';
-
-    const restore = document.createElement('button');
-
-    restore.className = 'primary';
-
-    restore.textContent = 'Restore';
-
-    restore.onclick = async () => {
-
-      const {data:{user}} =
-        await supabase.auth.getUser();
-
-      if(!user) return;
-
-      await downloadFile(
-        user.id + '/' + item.name,
-        item.name
-      );
-
-    };
-
-    actions.appendChild(restore);
-
-    div.append(info,actions);
-
-    container.appendChild(div);
-
-  }
-
-}
-
-/* SEARCH */
-
-$('searchInput').oninput = renderFiles;
-
-/* MULTIPLE FILE SELECTION */
-
-$('filePicker').addEventListener(
-  'change',() => {
-
-    const files = [...$('filePicker').files];
-
-    $('selectedCount').textContent =
-      files.length === 0 ?
-      'No files selected.' :
-      files.length + ' file(s) selected.';
-
-  }
-);
-
-/* UPLOAD MULTIPLE FILES */
-
-$('uploadBtn').onclick = async () => {
-
-  const files = [...$('filePicker').files];
-
-  if(files.length === 0) {
-
-    message(
-      $('appMessage'),
-      'Please select one or more files first.',
-      'error'
-    );
-
-    return;
-
-  }
-
-  const button = $('uploadBtn');
-
-  button.disabled = true;
-
-  $('uploadProgress').classList.remove('hidden');
-
-  $('progressBar').style.width = '0%';
-
-  let completed = 0;
-
-  let failed = [];
-
-  try {
-
-    const {data:{user},error:userError} =
-      await supabase.auth.getUser();
-
-    if(userError) throw userError;
-
-    if(!user) throw new Error('Please log in again.');
-
-    const maxSize = 25 * 1024 * 1024;
-
-    for(let i = 0; i < files.length; i++) {
-
-      const file = files[i];
-
-      if(file.size > maxSize) {
-
-        failed.push(file.name + ': Larger than 25 MB');
-
-        continue;
-
-      }
-
-      const uniqueName =
-        Date.now() + '-' +
-        crypto.randomUUID() + '-' +
-        safeName(file.name);
-
-      const path = user.id + '/' + uniqueName;
-
-      message(
-        $('appMessage'),
-        'Uploading ' + (i+1) + ' of ' +
-        files.length + ': ' + file.name
-      );
-
-      try {
-
-        const {error} = await supabase.storage
-          .from(BUCKET)
-          .upload(path,file,{
-            upsert:false,
-            contentType:
-              file.type || 'application/octet-stream'
-          });
-
-        if(error) throw error;
-
-        completed++;
-
-      } catch(error) {
-
-        failed.push(file.name + ': ' + error.message);
-
-      }
-
-      const percentage =
-        ((i+1)/files.length)*100;
-
-      $('progressBar').style.width =
-        percentage + '%';
-
-    }
-
-    $('filePicker').value = '';
-
-    $('selectedCount').textContent =
-      'No files selected.';
-
-    if(failed.length === 0) {
-
-      message(
-        $('appMessage'),
-        completed + ' file(s) uploaded successfully!',
-        'success'
-      );
-
-    } else {
-
-      message(
-        $('appMessage'),
-        completed + ' uploaded. ' +
-        failed.length + ' failed:\n' +
-        failed.join('\n'),
-        'error'
-      );
-
-    }
-
-    await loadFiles();
-
-  } catch(error) {
-
-    message(
-      $('appMessage'),
-      error.message,
-      'error'
-    );
-
-  } finally {
-
-    button.disabled = false;
-
-    setTimeout(() => {
-      $('uploadProgress').classList.add('hidden');
-    },1500);
-
-  }
-
+window.showPage=showPage;
+
+document.querySelectorAll('[data-page]').forEach(b=>{
+b.onclick=()=>showPage(b.dataset.page);
+});
+
+/* LOGOUT */
+
+$('logout').onclick=async()=>{
+$('logout').disabled=true;
+const {error}=await db.auth.signOut();
+$('logout').disabled=false;
+if(error)msg('appMessage',error.message,true);
 };
 
-/* RESTORE FILE */
+/* SIZE */
 
-async function downloadFile(path,filename) {
-
-  message(
-    $('appMessage'),
-    'Preparing your file...'
-  );
-
-  try {
-
-    const {data,error} = await supabase.storage
-      .from(BUCKET)
-      .download(path);
-
-    if(error) throw error;
-
-    const url = URL.createObjectURL(data);
-
-    const link = document.createElement('a');
-
-    link.href = url;
-
-    link.download = filename;
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-    setTimeout(
-      () => URL.revokeObjectURL(url),
-      30000
-    );
-
-    message(
-      $('appMessage'),
-      'Your file is ready. Check your Downloads folder.',
-      'success'
-    );
-
-  } catch(error) {
-
-    message(
-      $('appMessage'),
-      error.message,
-      'error'
-    );
-
-  }
-
+function formatSize(n){
+if(n<1024)return n+' B';
+if(n<1048576)return(n/1024).toFixed(1)+' KB';
+if(n<1073741824)return(n/1048576).toFixed(1)+' MB';
+return(n/1073741824).toFixed(2)+' GB';
 }
 
-/* REFRESH */
+function safeName(n){
+return n.normalize('NFKC').replace(/[^\w.\-() ]/g,'_').slice(0,150)||'backup-file';
+}
 
-$('refreshBtn').onclick = loadFiles;
+/* LOAD FILES */
 
-/* START APPLICATION */
+async function loadFiles(){
+$('fileList').textContent='Loading...';
+try{
+const {data:{user},error:uError}=await db.auth.getUser();
+if(uError)throw uError;
+if(!user)return;
+
+const {data,error}=await db.storage.from(BUCKET).list(user.id,{
+limit:100,sortBy:{column:'created_at',order:'desc'}
+});
+if(error)throw error;
+
+files=(data||[]).filter(f=>f.name);
+renderFiles();
+
+const total=files.reduce((s,f)=>s+(Number(f.metadata?.size)||0),0);
+$('totalFiles').textContent=files.length;
+$('totalSize').textContent=formatSize(total);
+$('storageInfo').textContent=formatSize(total)+' used';
+$('storageBar').style.width=Math.min(total/1073741824*100,100)+'%';
+
+}catch(e){$('fileList').textContent=e.message;}
+}
+
+/* DISPLAY */
+
+function renderFiles(){
+const query=$('search').value.toLowerCase();
+const list=$('fileList');
+list.innerHTML='';
+
+const matches=files.filter(f=>f.name.toLowerCase().includes(query));
+
+if(!matches.length){
+list.textContent='No files found.';
+return;
+}
+
+matches.forEach(f=>{
+const row=document.createElement('div');
+row.className='file';
+
+const info=document.createElement('div');
+info.innerHTML='';
+const name=document.createElement('div');
+name.className='file-name';
+name.textContent='📄 '+f.name;
+
+const meta=document.createElement('div');
+meta.className='file-meta';
+meta.textContent=formatSize(Number(f.metadata?.size)||0);
+
+info.append(name,meta);
+
+const btn=document.createElement('button');
+btn.className='primary';
+btn.textContent='Restore';
+btn.onclick=()=>restore(f.name);
+
+row.append(info,btn);
+list.append(row);
+});
+}
+
+$('search').oninput=renderFiles;
+
+/* SELECT MULTIPLE */
+
+$('picker').onchange=()=>{
+const count=$('picker').files.length;
+$('selected').textContent=count?count+' files selected':'No files selected';
+};
+
+/* UPLOAD */
+
+$('uploadBtn').onclick=async()=>{
+const selected=[...$('picker').files];
+if(!selected.length){
+msg('appMessage','Select files first.',true);
+return;
+}
+
+const btn=$('uploadBtn');
+btn.disabled=true;
+$('progress').classList.remove('hidden');
+$('bar').style.width='0%';
+
+let done=0,failed=[];
+
+try{
+const {data:{user},error}=await db.auth.getUser();
+if(error)throw error;
+if(!user)throw Error('Please log in again.');
+
+for(let i=0;i<selected.length;i++){
+const f=selected[i];
+if(f.size>25*1024*1024){
+failed.push(f.name+' exceeds 25 MB');
+}else{
+const path=user.id+'/'+Date.now()+'-'+crypto.randomUUID()+'-'+safeName(f.name);
+const {error:uploadError}=await db.storage.from(BUCKET).upload(path,f,{
+upsert:false,contentType:f.type||'application/octet-stream'
+});
+if(uploadError)failed.push(f.name+': '+uploadError.message);
+else done++;
+}
+$('bar').style.width=((i+1)/selected.length*100)+'%';
+msg('appMessage','Uploading '+(i+1)+' of '+selected.length);
+}
+
+$('picker').value='';
+$('selected').textContent='No files selected';
+msg('appMessage',done+' uploaded'+(failed.length?'; '+failed.length+' failed.':' successfully.'));
+await loadFiles();
+
+if(failed.length)msg('appMessage',done+' uploaded.\n'+failed.join('\n'),true);
+
+}catch(e){msg('appMessage',e.message,true);}
+finally{
+btn.disabled=false;
+setTimeout(()=>$('progress').classList.add('hidden'),1200);
+}
+};
+
+/* RESTORE */
+
+async function restore(name){
+try{
+const {data:{user}}=await db.auth.getUser();
+if(!user)throw Error('Log in again.');
+const {data,error}=await db.storage.from(BUCKET).download(user.id+'/'+name);
+if(error)throw error;
+const url=URL.createObjectURL(data);
+const a=document.createElement('a');
+a.href=url;
+a.download=name;
+a.click();
+setTimeout(()=>URL.revokeObjectURL(url),30000);
+msg('appMessage','Download started.');
+}catch(e){msg('appMessage',e.message,true);}
+}
 
 currentSession();
 
+async function currentSession(){
+const {data,error}=await db.auth.getSession();
+if(error){msg('authMessage',error.message,true);return;}
+await showSession(data.session);
+}
 </script>
 </body>
 </html>

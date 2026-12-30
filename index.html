@@ -22,17 +22,28 @@ button{border:0;border-radius:8px;padding:11px 14px;cursor:pointer;font-weight:b
 button:disabled{opacity:.6;cursor:not-allowed}
 .primary{background:var(--gold);color:var(--navy)}
 .secondary{background:#edf0f5;color:var(--navy)}
-.danger{background:#ffe9e7;color:#c03932}
 .hidden{display:none!important}
-header{height:65px;background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+header{
+height:65px;background:var(--navy);color:white;
+display:flex;align-items:center;justify-content:space-between;padding:0 18px
+}
 .brand{font-size:19px;font-weight:bold;letter-spacing:2px}
-.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2px;margin-top:3px}
+.brand small{
+display:block;color:var(--gold);font-size:9px;
+letter-spacing:2px;margin-top:3px
+}
 .logo{border:2px solid var(--gold);color:var(--gold);padding:7px 11px;border-radius:10px}
 main{max-width:850px;margin:auto;padding:18px 14px 90px}
-.card{background:white;padding:17px;border-radius:13px;margin-bottom:14px;box-shadow:0 3px 12px #00000008}
+.card{
+background:white;padding:17px;border-radius:13px;
+margin-bottom:14px;box-shadow:0 3px 12px #00000008
+}
 h2{font-size:18px;margin:0 0 8px}
 p{font-size:13px;color:var(--muted);line-height:1.5}
-input{width:100%;padding:12px;border:1px solid #dfe4ec;border-radius:8px;margin:7px 0;outline:none}
+input{
+width:100%;padding:12px;border:1px solid #dfe4ec;
+border-radius:8px;margin:7px 0;outline:none
+}
 input:focus{border-color:var(--gold)}
 .full{width:100%;margin-top:10px}
 .tabs{display:flex;gap:8px;margin:18px 0}
@@ -44,23 +55,39 @@ input:focus{border-color:var(--gold)}
 .stat strong{display:block;font-size:19px;margin-top:10px}
 .stat small{color:var(--muted);font-size:11px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.nav button{flex:1;background:#e8edf5;color:var(--navy);font-size:12px}
+.nav button{
+flex:1;background:#e8edf5;color:var(--navy);font-size:12px
+}
 .nav button.active{background:var(--navy);color:var(--gold)}
 .upload{border:2px dashed #cbd3df;border-radius:11px;padding:17px;text-align:center}
 .upload input{background:white}
-.message{font-size:12px;margin-top:10px;white-space:pre-wrap}
-.file{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f4}
+.message{font-size:12px;margin-top:10px;white-space:pre-wrap;line-height:1.5}
+.file{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding:12px 0;border-bottom:1px solid #edf0f4
+}
 .file:last-child{border:0}
 .file-name{font-size:12px;font-weight:bold;overflow-wrap:anywhere}
 .file-meta{font-size:10px;color:var(--muted);margin-top:5px}
 .file button{font-size:11px;padding:9px}
-.progress{height:7px;background:#e8edf5;border-radius:10px;margin-top:12px;overflow:hidden}
+.progress{height:8px;background:#e8edf5;border-radius:10px;margin-top:12px;overflow:hidden}
 .bar{height:100%;width:0;background:var(--gold);transition:width .2s}
 .plan{border:1px solid #e7eaf0}
 .plan-price{font-size:23px;font-weight:bold;margin:12px 0}
 .plan-feature{font-size:12px;color:var(--muted)}
-.payment-number{background:#f3f5f9;border-radius:8px;padding:13px;margin:10px 0;font-weight:bold;letter-spacing:1px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;justify-content:space-around;padding:9px 3px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
+.coming{
+display:inline-block;background:#fff4d6;color:#8b6811;
+padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold
+}
+.payment-number{
+background:#f3f5f9;border-radius:8px;padding:13px;
+margin:10px 0;font-weight:bold;letter-spacing:1px
+}
+.bottom{
+position:fixed;bottom:0;left:0;right:0;background:var(--navy);
+display:flex;justify-content:space-around;padding:9px 3px;
+padding-bottom:max(9px,env(safe-area-inset-bottom))
+}
 .bottom button{background:none;color:#c6cede;font-size:10px;padding:5px;flex:1}
 .bottom button span{display:block;font-size:19px;margin-bottom:4px}
 .bottom button.active{color:var(--gold)}
@@ -130,7 +157,7 @@ main{padding-top:25px}
 
 <div class="card">
 <h2>Need more storage?</h2>
-<p>Explore our storage plans.</p>
+<p>More storage plans are being prepared.</p>
 <button class="primary" onclick="showPage('plans')">View plans</button>
 </div>
 </section>
@@ -138,16 +165,23 @@ main{padding-top:25px}
 <section id="upload" class="page hidden">
 <div class="card">
 <h2>Upload files</h2>
+<p>Upload multiple files at once. Maximum size per file: 1 GB.</p>
+
 <div class="upload">
 <div style="font-size:30px">☁️</div>
 <p>Select multiple files at once.</p>
 <input type="file" id="picker" multiple>
 <div id="selected" class="message">No files selected</div>
+
 <button id="uploadBtn" class="primary full">Upload files</button>
+
 <div class="progress hidden" id="progress">
 <div class="bar" id="bar"></div>
 </div>
+
+<div id="uploadProgressText" class="message"></div>
 </div>
+
 <div id="appMessage" class="message"></div>
 </div>
 </section>
@@ -165,12 +199,15 @@ main{padding-top:25px}
 <h2>Storage Overview</h2>
 <p id="storagePlan">Current plan: Loading...</p>
 <strong id="storageInfo">Loading storage...</strong>
+
 <div class="progress">
 <div class="bar" id="storageBar"></div>
 </div>
+
 <p id="storageAvailable">Calculating available storage...</p>
 <p id="storageExpiry"></p>
-<button class="primary full" onclick="showPage('plans')">Upgrade storage</button>
+
+<button class="primary full" onclick="showPage('plans')">View plans</button>
 </div>
 </section>
 
@@ -178,71 +215,59 @@ main{padding-top:25px}
 
 <div class="card">
 <h2>Storage plans</h2>
-<p>Start for free. Upgrade when you need more space.</p>
+<p>Start with 20 GB of free storage.</p>
 </div>
 
 <div class="card plan">
 <h2>FREE</h2>
 <div class="plan-price">MK 0</div>
-<p>500 MB storage</p>
-<button class="secondary full" disabled>Free plan</button>
+<p>20 GB storage</p>
+<p class="plan-feature">Available now</p>
+<button class="secondary full" disabled>Current free plan</button>
 </div>
 
 <div class="card plan">
 <h2>STARTER</h2>
 <div class="plan-price">MK 1,500</div>
 <p class="plan-feature">5 GB storage · Monthly</p>
-<button class="primary full" onclick="choosePlan('Starter','MK 1,500','5 GB')">Choose Starter</button>
+<span class="coming">COMING SOON</span>
 </div>
 
 <div class="card plan">
 <h2>STANDARD</h2>
 <div class="plan-price">MK 3,000</div>
 <p class="plan-feature">20 GB storage · Monthly</p>
-<button class="primary full" onclick="choosePlan('Standard','MK 3,000','20 GB')">Choose Standard</button>
+<span class="coming">COMING SOON</span>
 </div>
 
 <div class="card plan">
 <h2>PREMIUM</h2>
 <div class="plan-price">MK 7,000</div>
 <p class="plan-feature">100 GB storage · Monthly</p>
-<button class="primary full" onclick="choosePlan('Premium','MK 7,000','100 GB')">Choose Premium</button>
+<span class="coming">COMING SOON</span>
 </div>
-
-<div class="card hidden" id="paymentCard">
-<h2>Payment instructions</h2>
-<p id="selectedPlan"></p>
-<p>Payment methods:</p>
-
-<strong>Airtel Money</strong>
-<div class="payment-number">
-0993504480
-</div>
-<div class="payment-number">
-0985630900
-</div>
-
-<strong>TNM Mpamba</strong>
-<div class="payment-number">
-0883408670
-</div>
-
-<p>These are payment contact numbers only. Payment is not automatically verified through this page. Do not enter your PIN here.</p>
 
 <div class="card">
-<strong>Payment safety</strong>
-<p>Never share your mobile money PIN or password. RESTORER will never ask for either.</p>
+<h2>More features</h2>
+<p>Additional RESTORER services are being prepared.</p>
+<span class="coming">COMING SOON</span>
 </div>
 
-<p id="paymentStatus" class="message">
-Automatic payment confirmation is not connected yet.
-</p>
+<div class="card">
+<h2>Payment channels</h2>
+<p>Payment services will be available when the official payment system is connected.</p>
 
-<button class="secondary full" onclick="hidePayment()">Back to plans</button>
+<strong>Airtel Money</strong>
+<div class="payment-number">0993504480</div>
+<div class="payment-number">0985630900</div>
+
+<strong>TNM Mpamba</strong>
+<div class="payment-number">0883408670</div>
+
+<p>Do not send payments for plans marked Coming Soon. Automatic payment verification is not connected yet.</p>
 </div>
 
 </section>
-
 </section>
 </main>
 
@@ -258,8 +283,12 @@ Automatic payment confirmation is not connected yet.
 <footer>© 2027 RESTORER BY AR TECHNOLOGIES</footer>
 
 <script type="module">
+
 import {createClient} from
 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+import {Upload} from
+'https://cdn.jsdelivr.net/npm/tus-js-client@4/+esm';
 
 /* ORIGINAL CONNECTION - UNCHANGED */
 
@@ -267,12 +296,16 @@ const SUPABASE_URL='https://yrqsqtddvbfwhzgbxfsd.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IGCKarzyPKEXecbf7lYJ0w_cjUn5mYF';
 const BUCKET='restorer-backups';
 
+const PROJECT_REF='yrqsqtddvbfwhzgbxfsd';
+
 const db=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 
+const MAX_FILE_SIZE=1024*1024*1024;
+
 let mode='login';
 let files=[];
-let storageLimit=524288000;
+let storageLimit=21474836480;
 let storageUsed=0;
 
 /* MESSAGES */
@@ -360,23 +393,6 @@ window.showPage=showPage;
 document.querySelectorAll('[data-page]').forEach(b=>{
 b.onclick=()=>showPage(b.dataset.page);
 });
-
-/* PLANS */
-
-function choosePlan(name,price,storage){
-$('selectedPlan').textContent=
-name+' plan · '+price+' per month · '+storage+' storage';
-
-$('paymentCard').classList.remove('hidden');
-$('paymentCard').scrollIntoView({behavior:'smooth'});
-}
-
-function hidePayment(){
-$('paymentCard').classList.add('hidden');
-}
-
-window.choosePlan=choosePlan;
-window.hidePayment=hidePayment;
 
 /* LOGOUT */
 
@@ -535,13 +551,82 @@ $('search').oninput=renderFiles;
 /* SELECT MULTIPLE FILES */
 
 $('picker').onchange=()=>{
-const count=$('picker').files.length;
+const selected=[...$('picker').files];
 
-$('selected').textContent=
-count?count+' files selected':'No files selected';
+$('selected').textContent=selected.length
+?selected.length+' files selected'
+:'No files selected';
+
+const oversized=selected.filter(f=>f.size>MAX_FILE_SIZE);
+
+if(oversized.length){
+msg(
+'uploadProgressText',
+oversized.length+' file(s) exceed the 1 GB limit.',
+true
+);
+}else{
+msg('uploadProgressText','');
+}
 };
 
-/* UPLOAD */
+/* RESUMABLE UPLOAD */
+
+function uploadLargeFile(file,path,session,onProgress){
+
+return new Promise((resolve,reject)=>{
+
+const upload=new Upload(file,{
+
+endpoint:
+'https://'+PROJECT_REF+'.storage.supabase.co/storage/v1/upload/resumable',
+
+chunkSize:6*1024*1024,
+
+retryDelays:[0,3000,5000,10000,20000],
+
+headers:{
+'apikey':SUPABASE_PUBLISHABLE_KEY,
+'Authorization':'Bearer '+session.access_token,
+'x-upsert':'false'
+},
+
+metadata:{
+bucketName:BUCKET,
+objectName:path,
+contentType:file.type||'application/octet-stream',
+cacheControl:'3600'
+},
+
+onError(error){
+reject(error);
+},
+
+onProgress(bytesUploaded,bytesTotal){
+onProgress(bytesUploaded,bytesTotal);
+},
+
+onSuccess(){
+resolve();
+}
+
+});
+
+upload.findPreviousUploads().then(previousUploads=>{
+
+if(previousUploads.length){
+upload.resumeFromPreviousUpload(previousUploads[0]);
+}
+
+upload.start();
+
+}).catch(reject);
+
+});
+
+}
+
+/* UPLOAD FILES */
 
 $('uploadBtn').onclick=async()=>{
 
@@ -552,6 +637,14 @@ msg('appMessage','Select files first.',true);
 return;
 }
 
+const valid=selected.filter(f=>f.size<=MAX_FILE_SIZE);
+const oversized=selected.filter(f=>f.size>MAX_FILE_SIZE);
+
+if(!valid.length){
+msg('appMessage','All selected files exceed the 1 GB limit.',true);
+return;
+}
+
 const btn=$('uploadBtn');
 btn.disabled=true;
 
@@ -559,62 +652,77 @@ $('progress').classList.remove('hidden');
 $('bar').style.width='0%';
 
 let done=0;
-let failed=[];
+let failed=oversized.map(f=>f.name+' exceeds 1 GB');
 
 try{
 
-const {data:{user},error}=await db.auth.getUser();
+const {data:{user},error:userError}=await db.auth.getUser();
 
-if(error)throw error;
+if(userError)throw userError;
 if(!user)throw Error('Please log in again.');
 
-/* CHECK SUBSCRIPTION STORAGE */
+const {data:{session},error:sessionError}=await db.auth.getSession();
+
+if(sessionError)throw sessionError;
+if(!session)throw Error('Your session has expired. Please log in again.');
+
+/* CHECK STORAGE */
 
 await loadStorageOverview();
 
-const selectedTotal=selected.reduce(
+const selectedTotal=valid.reduce(
 (sum,file)=>sum+file.size,0
 );
 
 if(storageUsed+selectedTotal>storageLimit){
 throw Error(
-'Not enough storage space. Please upgrade your plan.'
+'Not enough storage space. Your available storage is '+formatSize(Math.max(0,storageLimit-storageUsed))+'.'
 );
 }
 
-/* UPLOAD FILES */
+/* UPLOAD EACH FILE */
 
-for(let i=0;i<selected.length;i++){
+for(let i=0;i<valid.length;i++){
 
-const f=selected[i];
-
-if(f.size>25*1024*1024){
-
-failed.push(f.name+' exceeds 25 MB');
-
-}else{
+const f=valid[i];
 
 const path=user.id+'/'+Date.now()+'-'+
 crypto.randomUUID()+'-'+safeName(f.name);
 
-const {error:uploadError}=
-await db.storage.from(BUCKET).upload(path,f,{
-upsert:false,
-contentType:f.type||'application/octet-stream'
-});
+try{
 
-if(uploadError){
-failed.push(f.name+': '+uploadError.message);
-}else{
+msg(
+'appMessage',
+'Uploading '+(i+1)+' of '+valid.length+': '+f.name
+);
+
+await uploadLargeFile(
+f,
+path,
+session,
+(bytes,total)=>{
+
+const individual=total?bytes/total:0;
+const overall=((i+individual)/valid.length)*100;
+
+$('bar').style.width=overall+'%';
+
+$('uploadProgressText').textContent=
+formatSize(bytes)+' / '+formatSize(total)+' uploaded';
+}
+);
+
 done++;
-}
+
+}catch(uploadError){
+
+failed.push(f.name+': '+uploadError.message);
+
 }
 
-$('bar').style.width=
-((i+1)/selected.length*100)+'%';
-
-msg('appMessage','Uploading '+(i+1)+' of '+selected.length);
 }
+
+/* REFRESH */
 
 $('picker').value='';
 $('selected').textContent='No files selected';
@@ -624,22 +732,28 @@ await loadFiles();
 if(failed.length){
 msg(
 'appMessage',
-done+' uploaded.\n'+failed.join('\n'),
+done+' uploaded successfully.\n'+failed.join('\n'),
 true
 );
 }else{
-msg('appMessage',done+' uploaded successfully.');
+msg('appMessage',done+' files uploaded successfully.');
 }
 
+$('uploadProgressText').textContent='Upload process completed.';
+
 }catch(e){
+
 msg('appMessage',e.message,true);
 
 }finally{
+
 btn.disabled=false;
 
 setTimeout(()=>{
 $('progress').classList.add('hidden');
-},1200);
+$('bar').style.width='0%';
+},2000);
+
 }
 
 };

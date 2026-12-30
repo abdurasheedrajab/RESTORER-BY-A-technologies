@@ -54,8 +54,8 @@ input:focus{border-color:var(--gold)}
 .file-name{font-size:12px;font-weight:bold;overflow-wrap:anywhere}
 .file-meta{font-size:10px;color:var(--muted);margin-top:5px}
 .file button{font-size:11px;padding:9px}
-.progress{height:6px;background:#e8edf5;border-radius:10px;margin-top:12px;overflow:hidden}
-.bar{height:100%;width:0;background:var(--gold)}
+.progress{height:7px;background:#e8edf5;border-radius:10px;margin-top:12px;overflow:hidden}
+.bar{height:100%;width:0;background:var(--gold);transition:width .2s}
 .plan{border:1px solid #e7eaf0}
 .plan-price{font-size:23px;font-weight:bold;margin:12px 0}
 .plan-feature{font-size:12px;color:var(--muted)}
@@ -113,7 +113,7 @@ main{padding-top:25px}
 <div class="card">
 <h2>My account</h2>
 <p id="accountLine"></p>
-<p id="planLine">Current plan: Free</p>
+<p id="planLine">Current plan: Loading...</p>
 </div>
 
 <div class="stats">
@@ -162,10 +162,14 @@ main{padding-top:25px}
 
 <section id="storage" class="page hidden">
 <div class="card">
-<h2>Storage</h2>
-<strong id="storageInfo">0 B used</strong>
-<div class="progress"><div class="bar" id="storageBar"></div></div>
-<p>Storage overview</p>
+<h2>Storage Overview</h2>
+<p id="storagePlan">Current plan: Loading...</p>
+<strong id="storageInfo">Loading storage...</strong>
+<div class="progress">
+<div class="bar" id="storageBar"></div>
+</div>
+<p id="storageAvailable">Calculating available storage...</p>
+<p id="storageExpiry"></p>
 <button class="primary full" onclick="showPage('plans')">Upgrade storage</button>
 </div>
 </section>
@@ -208,22 +212,31 @@ main{padding-top:25px}
 <div class="card hidden" id="paymentCard">
 <h2>Payment instructions</h2>
 <p id="selectedPlan"></p>
-<p>Send your payment using one of the authorised payment numbers below:</p>
+<p>Payment methods:</p>
 
+<strong>Airtel Money</strong>
 <div class="payment-number">
-Payment number 1<br>0993504480
+0993504480
+</div>
+<div class="payment-number">
+0985630900
 </div>
 
+<strong>TNM Mpamba</strong>
 <div class="payment-number">
-Payment number 2<br>0985630900
+0883408670
 </div>
 
-<p>After making payment, keep your transaction confirmation. Contact RESTORER support to request verification.</p>
+<p>These are payment contact numbers only. Payment is not automatically verified through this page. Do not enter your PIN here.</p>
 
 <div class="card">
-<strong>Important payment safety</strong>
-<p>Never share your mobile money PIN or password. RESTORER will not ask you for either.</p>
+<strong>Payment safety</strong>
+<p>Never share your mobile money PIN or password. RESTORER will never ask for either.</p>
 </div>
+
+<p id="paymentStatus" class="message">
+Automatic payment confirmation is not connected yet.
+</p>
 
 <button class="secondary full" onclick="hidePayment()">Back to plans</button>
 </div>
@@ -257,7 +270,12 @@ const BUCKET='restorer-backups';
 const db=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 
-let mode='login',files=[];
+let mode='login';
+let files=[];
+let storageLimit=524288000;
+let storageUsed=0;
+
+/* MESSAGES */
 
 function msg(id,text,error=false){
 $(id).textContent=text;
@@ -279,31 +297,42 @@ $('signupTab').onclick=()=>setMode('signup');
 
 $('authForm').onsubmit=async e=>{
 e.preventDefault();
+
 const btn=$('authSubmit');
 btn.disabled=true;
+
 try{
 const email=$('email').value.trim();
 const password=$('password').value;
+
 const result=mode==='login'
 ?await db.auth.signInWithPassword({email,password})
 :await db.auth.signUp({email,password});
+
 if(result.error)throw result.error;
+
 if(mode==='signup'&&!result.data.session){
 msg('authMessage','Check your email to confirm your account.');
 }else{
 await showSession(result.data.session);
 }
-}catch(e){msg('authMessage',e.message,true);}
-finally{btn.disabled=false;}
+
+}catch(e){
+msg('authMessage',e.message,true);
+}finally{
+btn.disabled=false;
+}
 };
 
 /* SESSION */
 
 async function showSession(session){
 const loggedIn=!!session;
+
 $('authCard').classList.toggle('hidden',loggedIn);
 $('app').classList.toggle('hidden',!loggedIn);
 $('bottom').classList.toggle('hidden',!loggedIn);
+
 if(loggedIn){
 $('accountLine').textContent=session.user.email;
 await loadFiles();
@@ -321,6 +350,7 @@ setTimeout(()=>showSession(session),0);
 function showPage(page){
 document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
 $(page).classList.remove('hidden');
+
 document.querySelectorAll('[data-page]').forEach(b=>
 b.classList.toggle('active',b.dataset.page===page));
 }
@@ -336,6 +366,7 @@ b.onclick=()=>showPage(b.dataset.page);
 function choosePlan(name,price,storage){
 $('selectedPlan').textContent=
 name+' plan · '+price+' per month · '+storage+' storage';
+
 $('paymentCard').classList.remove('hidden');
 $('paymentCard').scrollIntoView({behavior:'smooth'});
 }
@@ -351,8 +382,11 @@ window.hidePayment=hidePayment;
 
 $('logout').onclick=async()=>{
 $('logout').disabled=true;
+
 const {error}=await db.auth.signOut();
+
 $('logout').disabled=false;
+
 if(error)msg('appMessage',error.message,true);
 };
 
@@ -366,43 +400,102 @@ return(n/1073741824).toFixed(2)+' GB';
 }
 
 function safeName(n){
-return n.normalize('NFKC').replace(/[^\w.\-() ]/g,'_').slice(0,150)||'backup-file';
+return n.normalize('NFKC')
+.replace(/[^\w.\-() ]/g,'_')
+.slice(0,150)||'backup-file';
+}
+
+/* STORAGE OVERVIEW */
+
+async function loadStorageOverview(){
+
+const {data,error}=await db.rpc(
+'get_restorer_storage_overview'
+);
+
+if(error)throw error;
+
+const result=Array.isArray(data)?data[0]:data;
+
+if(!result)throw Error('Storage information unavailable.');
+
+storageLimit=Number(result.storage_limit_bytes);
+storageUsed=Number(result.used_bytes);
+
+const available=Number(result.available_bytes);
+
+const percentage=storageLimit>0
+?Math.min(storageUsed/storageLimit*100,100)
+:0;
+
+$('storagePlan').textContent=
+'Current plan: '+result.plan_name;
+
+$('planLine').textContent=
+'Current plan: '+result.plan_name;
+
+$('storageInfo').textContent=
+formatSize(storageUsed)+' used / '+formatSize(storageLimit);
+
+$('storageAvailable').textContent=
+formatSize(available)+' available';
+
+$('storageBar').style.width=percentage+'%';
+
+$('storageExpiry').textContent=
+result.expires_at
+?'Expires: '+new Date(result.expires_at).toLocaleDateString()
+:'No expiry date';
+
+$('totalSize').textContent=formatSize(storageUsed);
 }
 
 /* LOAD FILES */
 
 async function loadFiles(){
+
 $('fileList').textContent='Loading...';
+
 try{
+
 const {data:{user},error:uError}=await db.auth.getUser();
+
 if(uError)throw uError;
 if(!user)return;
 
 const {data,error}=await db.storage.from(BUCKET).list(user.id,{
-limit:100,sortBy:{column:'created_at',order:'desc'}
+limit:100,
+sortBy:{column:'created_at',order:'desc'}
 });
+
 if(error)throw error;
 
 files=(data||[]).filter(f=>f.name);
+
 renderFiles();
 
-const total=files.reduce((s,f)=>s+(Number(f.metadata?.size)||0),0);
 $('totalFiles').textContent=files.length;
-$('totalSize').textContent=formatSize(total);
-$('storageInfo').textContent=formatSize(total)+' used';
-$('storageBar').style.width=Math.min(total/1073741824*100,100)+'%';
 
-}catch(e){$('fileList').textContent=e.message;}
+await loadStorageOverview();
+
+}catch(e){
+$('fileList').textContent=e.message;
+console.error(e);
+}
 }
 
-/* DISPLAY */
+/* DISPLAY FILES */
 
 function renderFiles(){
+
 const query=$('search').value.toLowerCase();
 const list=$('fileList');
+
 list.innerHTML='';
 
-const matches=files.filter(f=>f.name.toLowerCase().includes(query));
+const matches=files.filter(f=>
+f.name.toLowerCase().includes(query)
+);
 
 if(!matches.length){
 list.textContent='No files found.';
@@ -410,10 +503,12 @@ return;
 }
 
 matches.forEach(f=>{
+
 const row=document.createElement('div');
 row.className='file';
 
 const info=document.createElement('div');
+
 const name=document.createElement('div');
 name.className='file-name';
 name.textContent='📄 '+f.name;
@@ -431,22 +526,27 @@ btn.onclick=()=>restore(f.name);
 
 row.append(info,btn);
 list.append(row);
+
 });
 }
 
 $('search').oninput=renderFiles;
 
-/* SELECT MULTIPLE */
+/* SELECT MULTIPLE FILES */
 
 $('picker').onchange=()=>{
 const count=$('picker').files.length;
-$('selected').textContent=count?count+' files selected':'No files selected';
+
+$('selected').textContent=
+count?count+' files selected':'No files selected';
 };
 
 /* UPLOAD */
 
 $('uploadBtn').onclick=async()=>{
+
 const selected=[...$('picker').files];
+
 if(!selected.length){
 msg('appMessage','Select files first.',true);
 return;
@@ -454,70 +554,145 @@ return;
 
 const btn=$('uploadBtn');
 btn.disabled=true;
+
 $('progress').classList.remove('hidden');
 $('bar').style.width='0%';
 
-let done=0,failed=[];
+let done=0;
+let failed=[];
 
 try{
+
 const {data:{user},error}=await db.auth.getUser();
+
 if(error)throw error;
 if(!user)throw Error('Please log in again.');
 
-for(let i=0;i<selected.length;i++){
-const f=selected[i];
-if(f.size>25*1024*1024){
-failed.push(f.name+' exceeds 25 MB');
-}else{
-const path=user.id+'/'+Date.now()+'-'+crypto.randomUUID()+'-'+safeName(f.name);
-const {error:uploadError}=await db.storage.from(BUCKET).upload(path,f,{
-upsert:false,contentType:f.type||'application/octet-stream'
-});
-if(uploadError)failed.push(f.name+': '+uploadError.message);
-else done++;
+/* CHECK SUBSCRIPTION STORAGE */
+
+await loadStorageOverview();
+
+const selectedTotal=selected.reduce(
+(sum,file)=>sum+file.size,0
+);
+
+if(storageUsed+selectedTotal>storageLimit){
+throw Error(
+'Not enough storage space. Please upgrade your plan.'
+);
 }
-$('bar').style.width=((i+1)/selected.length*100)+'%';
+
+/* UPLOAD FILES */
+
+for(let i=0;i<selected.length;i++){
+
+const f=selected[i];
+
+if(f.size>25*1024*1024){
+
+failed.push(f.name+' exceeds 25 MB');
+
+}else{
+
+const path=user.id+'/'+Date.now()+'-'+
+crypto.randomUUID()+'-'+safeName(f.name);
+
+const {error:uploadError}=
+await db.storage.from(BUCKET).upload(path,f,{
+upsert:false,
+contentType:f.type||'application/octet-stream'
+});
+
+if(uploadError){
+failed.push(f.name+': '+uploadError.message);
+}else{
+done++;
+}
+}
+
+$('bar').style.width=
+((i+1)/selected.length*100)+'%';
+
 msg('appMessage','Uploading '+(i+1)+' of '+selected.length);
 }
 
 $('picker').value='';
 $('selected').textContent='No files selected';
-msg('appMessage',done+' uploaded'+(failed.length?'; '+failed.length+' failed.':' successfully.'));
+
 await loadFiles();
 
-if(failed.length)msg('appMessage',done+' uploaded.\n'+failed.join('\n'),true);
-
-}catch(e){msg('appMessage',e.message,true);}
-finally{
-btn.disabled=false;
-setTimeout(()=>$('progress').classList.add('hidden'),1200);
+if(failed.length){
+msg(
+'appMessage',
+done+' uploaded.\n'+failed.join('\n'),
+true
+);
+}else{
+msg('appMessage',done+' uploaded successfully.');
 }
+
+}catch(e){
+msg('appMessage',e.message,true);
+
+}finally{
+btn.disabled=false;
+
+setTimeout(()=>{
+$('progress').classList.add('hidden');
+},1200);
+}
+
 };
 
 /* RESTORE */
 
 async function restore(name){
+
 try{
+
 const {data:{user}}=await db.auth.getUser();
+
 if(!user)throw Error('Log in again.');
-const {data,error}=await db.storage.from(BUCKET).download(user.id+'/'+name);
+
+const {data,error}=await db.storage.from(BUCKET).download(
+user.id+'/'+name
+);
+
 if(error)throw error;
+
 const url=URL.createObjectURL(data);
+
 const a=document.createElement('a');
 a.href=url;
 a.download=name;
 a.click();
+
 setTimeout(()=>URL.revokeObjectURL(url),30000);
+
 msg('appMessage','Download started.');
-}catch(e){msg('appMessage',e.message,true);}
+
+}catch(e){
+msg('appMessage',e.message,true);
 }
 
+}
+
+/* INITIAL SESSION */
+
 async function currentSession(){
+
 const {data,error}=await db.auth.getSession();
-if(error){msg('authMessage',error.message,true);return;}
+
+if(error){
+msg('authMessage',error.message,true);
+return;
+}
+
 await showSession(data.session);
 }
+
 currentSession();
+
 </script>
 </body>
 </html>

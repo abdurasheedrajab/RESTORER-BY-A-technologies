@@ -19,6 +19,7 @@
 body{margin:0;background:var(--bg);font-family:Arial;color:var(--navy)}
 button,input{font:inherit}
 button{border:0;border-radius:8px;padding:11px 14px;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.6;cursor:not-allowed}
 .primary{background:var(--gold);color:var(--navy)}
 .secondary{background:#edf0f5;color:var(--navy)}
 .danger{background:#ffe9e7;color:#c03932}
@@ -55,6 +56,10 @@ input:focus{border-color:var(--gold)}
 .file button{font-size:11px;padding:9px}
 .progress{height:6px;background:#e8edf5;border-radius:10px;margin-top:12px;overflow:hidden}
 .bar{height:100%;width:0;background:var(--gold)}
+.plan{border:1px solid #e7eaf0}
+.plan-price{font-size:23px;font-weight:bold;margin:12px 0}
+.plan-feature{font-size:12px;color:var(--muted)}
+.payment-number{background:#f3f5f9;border-radius:8px;padding:13px;margin:10px 0;font-weight:bold;letter-spacing:1px}
 .bottom{position:fixed;bottom:0;left:0;right:0;background:var(--navy);display:flex;justify-content:space-around;padding:9px 3px;padding-bottom:max(9px,env(safe-area-inset-bottom))}
 .bottom button{background:none;color:#c6cede;font-size:10px;padding:5px;flex:1}
 .bottom button span{display:block;font-size:19px;margin-bottom:4px}
@@ -79,7 +84,7 @@ main{padding-top:25px}
 
 <section id="authCard" class="card auth">
 <h2>Welcome</h2>
-<p>store your files safely.</p>
+<p>Store your files safely.</p>
 
 <div class="tabs">
 <button id="loginTab" class="active">Log in</button>
@@ -101,12 +106,14 @@ main{padding-top:25px}
 <button data-page="files">My files</button>
 <button data-page="upload">Upload</button>
 <button data-page="storage">Storage</button>
+<button data-page="plans">Plans</button>
 </div>
 
 <section id="dashboard" class="page">
 <div class="card">
 <h2>My account</h2>
 <p id="accountLine"></p>
+<p id="planLine">Current plan: Free</p>
 </div>
 
 <div class="stats">
@@ -119,6 +126,12 @@ main{padding-top:25px}
 <h2>Quick backup</h2>
 <p>Keep your important files in one place.</p>
 <button class="primary" onclick="showPage('upload')">+ Upload files</button>
+</div>
+
+<div class="card">
+<h2>Need more storage?</h2>
+<p>Explore our storage plans.</p>
+<button class="primary" onclick="showPage('plans')">View plans</button>
 </div>
 </section>
 
@@ -153,7 +166,68 @@ main{padding-top:25px}
 <strong id="storageInfo">0 B used</strong>
 <div class="progress"><div class="bar" id="storageBar"></div></div>
 <p>Storage overview</p>
+<button class="primary full" onclick="showPage('plans')">Upgrade storage</button>
 </div>
+</section>
+
+<section id="plans" class="page hidden">
+
+<div class="card">
+<h2>Storage plans</h2>
+<p>Start for free. Upgrade when you need more space.</p>
+</div>
+
+<div class="card plan">
+<h2>FREE</h2>
+<div class="plan-price">MK 0</div>
+<p>500 MB storage</p>
+<button class="secondary full" disabled>Free plan</button>
+</div>
+
+<div class="card plan">
+<h2>STARTER</h2>
+<div class="plan-price">MK 1,500</div>
+<p class="plan-feature">5 GB storage · Monthly</p>
+<button class="primary full" onclick="choosePlan('Starter','MK 1,500','5 GB')">Choose Starter</button>
+</div>
+
+<div class="card plan">
+<h2>STANDARD</h2>
+<div class="plan-price">MK 3,000</div>
+<p class="plan-feature">20 GB storage · Monthly</p>
+<button class="primary full" onclick="choosePlan('Standard','MK 3,000','20 GB')">Choose Standard</button>
+</div>
+
+<div class="card plan">
+<h2>PREMIUM</h2>
+<div class="plan-price">MK 7,000</div>
+<p class="plan-feature">100 GB storage · Monthly</p>
+<button class="primary full" onclick="choosePlan('Premium','MK 7,000','100 GB')">Choose Premium</button>
+</div>
+
+<div class="card hidden" id="paymentCard">
+<h2>Payment instructions</h2>
+<p id="selectedPlan"></p>
+<p>Send your payment using one of the authorised payment numbers below:</p>
+
+<div class="payment-number">
+Payment number 1<br>0993504480
+</div>
+
+<div class="payment-number">
+Payment number 2<br>0985630900
+</div>
+
+<p>After making payment, keep your transaction confirmation. Contact RESTORER support to request verification.</p>
+
+<div class="card">
+<strong>Important payment safety</strong>
+<p>Never share your mobile money PIN or password. RESTORER will not ask you for either.</p>
+</div>
+
+<button class="secondary full" onclick="hidePayment()">Back to plans</button>
+</div>
+
 </section>
 
 </section>
@@ -164,6 +238,7 @@ main{padding-top:25px}
 <button data-page="files"><span>▤</span>Files</button>
 <button data-page="upload"><span>☁</span>Upload</button>
 <button data-page="storage"><span>◈</span>Storage</button>
+<button data-page="plans"><span>★</span>Plans</button>
 <button class="logout" id="logout"><span>⇥</span>Logout</button>
 </nav>
 
@@ -256,6 +331,22 @@ document.querySelectorAll('[data-page]').forEach(b=>{
 b.onclick=()=>showPage(b.dataset.page);
 });
 
+/* PLANS */
+
+function choosePlan(name,price,storage){
+$('selectedPlan').textContent=
+name+' plan · '+price+' per month · '+storage+' storage';
+$('paymentCard').classList.remove('hidden');
+$('paymentCard').scrollIntoView({behavior:'smooth'});
+}
+
+function hidePayment(){
+$('paymentCard').classList.add('hidden');
+}
+
+window.choosePlan=choosePlan;
+window.hidePayment=hidePayment;
+
 /* LOGOUT */
 
 $('logout').onclick=async()=>{
@@ -323,7 +414,6 @@ const row=document.createElement('div');
 row.className='file';
 
 const info=document.createElement('div');
-info.innerHTML='';
 const name=document.createElement('div');
 name.className='file-name';
 name.textContent='📄 '+f.name;
@@ -422,13 +512,12 @@ msg('appMessage','Download started.');
 }catch(e){msg('appMessage',e.message,true);}
 }
 
-currentSession();
-
 async function currentSession(){
 const {data,error}=await db.auth.getSession();
 if(error){msg('authMessage',error.message,true);return;}
 await showSession(data.session);
 }
+currentSession();
 </script>
 </body>
 </html>
